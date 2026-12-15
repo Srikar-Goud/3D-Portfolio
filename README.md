@@ -3,6 +3,7 @@
 React and Vite portfolio covering full-stack engineering, UI/UX development and AI engineering.
 
 - On entry, the watch winds up against black and a frame expands into the hero. Scrolling, tapping or using the keyboard skips the reveal. Direct section links and reduced motion bypass it.
+- Click the watch to open the color studio. Six finishes change the dial, site palette and cursor light. The choice is stored locally in the browser. Select Electric lime to restore the original colors.
 - The watch in the opening section displays Hyderabad time. Scrolling separates the lettering, brings the dial forward and reveals the project galleries. The Playground section contains a sunset scene. Select the glass sculpture to fracture its surface, or tap the lake for ripples. A cursor light, context labels and a screenshot trail respond to mouse input.
 - Scrolling darkens the sunset, moves the silk backdrop and fills the skill icons in browsers supporting CSS view timelines. Gallery controls turn pages. Reduced motion keeps the content accessible without these effects.
 - A searchable snapshot of 21 public GitHub repositories, including two empty repositories. Update the list in `src/Archive.jsx` when publishing new projects.

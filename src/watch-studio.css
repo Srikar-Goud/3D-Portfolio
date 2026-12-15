@@ -1,0 +1,278 @@
+:root[data-tinted] {
+  --bg: color-mix(in srgb, var(--accent) 5%, #030305);
+  --ink: color-mix(in srgb, var(--accent) 10%, white);
+  --line: color-mix(in srgb, var(--accent) 20%, #111);
+  --muted: color-mix(in srgb, var(--accent) 18%, #bbb);
+}
+[data-tinted] .studio {
+  background:
+    radial-gradient(
+      ellipse at 18% -20%,
+      color-mix(in srgb, var(--accent) 26%, black),
+      transparent 75%
+    ),
+    var(--bg);
+}
+[data-tinted] h1 span {
+  background-image: linear-gradient(120deg, white, var(--accent));
+}
+[data-tinted] h1 span + span {
+  background-image: linear-gradient(
+    120deg,
+    var(--accent),
+    color-mix(in srgb, var(--accent) 40%, black)
+  );
+}
+.timepiece img {
+  filter: hue-rotate(var(--hue, 0deg));
+}
+.dial-tint {
+  opacity: 0;
+}
+[data-tinted] .dial-tint,
+.watch-room .dial-tint {
+  opacity: 0.14;
+}
+.timepiece:focus-visible {
+  outline-offset: 6px;
+}
+.customize {
+  position: absolute;
+  top: 85%;
+  font: 11px var(--mono);
+  color: var(--ink);
+  background: #080809dd;
+  border: 1px solid #fff4;
+  padding: 6px 12px;
+  border-radius: 30px;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+.timepiece:hover .customize {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.opening .customize {
+  visibility: hidden;
+}
+.watch-room {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  max-width: none;
+  border-radius: 0;
+  background: transparent;
+  overscroll-behavior: contain;
+  overflow-x: hidden;
+}
+.room-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(
+      ellipse 55% 75% at 28% 48%,
+      color-mix(in srgb, var(--accent) 23%, #060608),
+      transparent
+    ),
+    var(--bg);
+}
+.watch-room::backdrop {
+  background: transparent;
+}
+.watch-room[open] {
+  display: grid;
+  grid-template-columns: 55% 45%;
+  align-items: center;
+}
+.return {
+  position: absolute;
+  top: clamp(18px, 5vh, 48px);
+  left: 5vw;
+  font-size: 15px;
+  z-index: 2;
+}
+.return svg {
+  color: var(--accent);
+}
+.display-watch {
+  display: grid;
+  place-items: center;
+  position: relative;
+  height: 100%;
+  isolation: isolate;
+  overflow-y: clip;
+}
+.display-watch::before {
+  content: '';
+  position: absolute;
+  width: min(47vw, 80svh);
+  aspect-ratio: 1;
+  background: repeating-conic-gradient(
+    var(--accent) 0deg 0.22deg,
+    transparent 0.22deg 3deg
+  );
+  mask-image: radial-gradient(
+    circle closest-side,
+    transparent 95%,
+    black 95% 99%,
+    transparent 99%
+  );
+  opacity: 0.48;
+}
+.watch-room .timepiece {
+  width: min(32vw, 52svh);
+  padding: 0;
+}
+.watch-room img {
+  max-height: none;
+  margin: 0;
+}
+.finish-controls {
+  width: min(36vw, 480px);
+  margin-block: 86px;
+}
+.edition,
+.finish-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 13px var(--mono);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.finish-controls h2 {
+  font: 580 min(5.7vw, 76px)/1.05 var(--sans);
+  letter-spacing: -0.073em;
+  margin: 32px 0 14px;
+}
+.finish-controls p {
+  font-size: 16px;
+  color: var(--muted);
+  margin: 0;
+}
+.finishes {
+  margin: 42px 0 32px;
+  display: flex;
+  justify-content: space-between;
+}
+.finishes button {
+  width: 13%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: black;
+  background: var(--finish);
+  transition: transform 0.25s;
+}
+.finishes button:hover {
+  transform: translateY(-4px);
+}
+.finishes button[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 4px var(--bg),
+    0 0 0 5px var(--finish);
+}
+.finish-actions {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.finish-actions button {
+  font: 500 15px var(--sans);
+  color: var(--ink);
+  padding: 8px 0;
+}
+.finish-actions button:hover {
+  color: var(--accent);
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .watch-room[open] {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(260px, 1fr) auto;
+    justify-items: center;
+  }
+  .room-background {
+    background:
+      radial-gradient(
+        ellipse 80% 42% at 50% 28%,
+        color-mix(in srgb, var(--accent) 22%, black),
+        transparent
+      ),
+      var(--bg);
+  }
+  .display-watch {
+    width: 100%;
+    overflow-y: visible;
+    padding-top: 66px;
+  }
+  .display-watch::before {
+    width: min(80vw, 41svh);
+    translate: 0 23px;
+  }
+  .watch-room .timepiece {
+    width: min(47vw, 26svh);
+  }
+  .watch-room .strap {
+    inset-block: -10%;
+  }
+  .return {
+    top: 20px;
+  }
+  .finish-controls {
+    width: 85vw;
+    margin: 18px 0 6svh;
+    z-index: 1;
+  }
+  .finish-controls h2 {
+    font-size: 12vw;
+    margin: 18px 0 8px;
+  }
+  .finish-controls p {
+    font-size: 14px;
+  }
+  .finishes {
+    margin: 26px 0;
+  }
+  .finish-actions {
+    padding-top: 10px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .finish-controls {
+    margin: 48px 0 20px;
+    width: 39vw;
+  }
+  .finish-controls h2 {
+    margin: 12px 0;
+  }
+  .finish-controls p {
+    font-size: 13px;
+  }
+  .finishes {
+    margin: 20px 0;
+  }
+  .finish-actions {
+    padding-top: 4px;
+  }
+}
+.stage:has(.watch-room[open]) > .timepiece {
+  opacity: 0 !important;
+}
+@media (max-width: 700px) and (orientation: portrait) and (max-height: 680px) {
+  .display-watch {
+    padding-top: 42px;
+  }
+  .display-watch::before {
+    width: 36svh;
+    translate: 0 11px;
+  }
+  .watch-room .timepiece {
+    width: 21svh;
+  }
+  .watch-room .strap {
+    inset-block: -5%;
+  }
+  .finish-controls {
+    margin: 6px 0 14px;
+  }
+}

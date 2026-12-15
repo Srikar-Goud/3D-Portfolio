@@ -188,11 +188,16 @@ export function Motion() {
       if (label.current.textContent !== (text || ''))
         label.current.textContent = text || '';
       const pos = 'translate3d(' + e.clientX + 'px,' + e.clientY + 'px,0)';
-      light.current.style.transform = pos;
+      const local = e.target.closest('dialog')?.querySelector('.flash');
+      const beam = local || light.current;
+      beam.style.transform = pos;
+      beam.style.opacity = 1;
+      if (local) light.current.style.opacity = 0;
       label.current.style.transform = pos;
-      light.current.style.opacity = e.target.closest('.scene') ? 1 : 0;
     }
     function hide() {
+      const local = document.querySelector('dialog[open] .flash');
+      if (local) local.style.opacity = 0;
       light.current.style.opacity = 0;
       label.current.textContent = '';
     }

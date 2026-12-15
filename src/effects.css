@@ -105,7 +105,11 @@
   top: -180px;
   width: 360px;
   height: 360px;
-  background: radial-gradient(circle, #ffebd934, transparent 70%);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent) 19%, transparent),
+    transparent 70%
+  );
   opacity: 0;
 }
 .follow {

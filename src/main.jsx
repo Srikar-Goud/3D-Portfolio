@@ -21,7 +21,8 @@ import {
 } from 'lucide-react';
 import '@fontsource-variable/geist';
 import { openHero } from './openHero';
-import { Watch, LocalTime } from './Watch';
+import { LocalTime } from './Watch';
+import WatchStudio from './WatchStudio';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import {
   projects,
@@ -37,6 +38,7 @@ import Archive from './Archive';
 import './styles.css';
 import './effects.css';
 import './scroll.css';
+import './watch-studio.css';
 
 const resume = '/Nemuri-Srikar-Goud-Resume.pdf';
 const email = 'nemurisrikargoud@gmail.com';
@@ -184,7 +186,7 @@ function Hero() {
           <span>SRI</span>
           <span>KAR</span>
         </h1>
-        <Watch />
+        <WatchStudio />
         <div className="dock">
           <a href="#work">
             View work <ArrowDown size={15} />

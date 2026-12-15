@@ -142,7 +142,7 @@ h1 span + span {
   width: min(26vw, 47svh);
   aspect-ratio: 2/3;
   translate: 2.25% 2.2%;
-  pointer-events: none;
+  pointer-events: auto;
   filter: drop-shadow(8px 10px 9px #000a);
 }
 .timepiece img,
@@ -195,7 +195,7 @@ h1 span + span {
   color: #09090b;
 }
 .dock a:last-child:hover {
-  background: #e0ff93;
+  background: color-mix(in srgb, var(--accent), white 30%);
 }
 em {
   font-style: normal;
@@ -392,7 +392,7 @@ h1 span + span {
       top: 0;
     }
     .stage h1 span,
-    .timepiece,
+    .stage > .timepiece,
     .frame,
     .dock {
       animation: depart linear both;
@@ -406,7 +406,7 @@ h1 span + span {
     .stage h1 span + span {
       --end: translateX(88%);
     }
-    .timepiece {
+    .stage > .timepiece {
       --end: scale(1.65);
       animation-name: zoom;
     }
