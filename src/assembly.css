@@ -1,0 +1,258 @@
+.watch-case,
+.watch-face,
+.watch-rim {
+  position: absolute;
+  inset: 0;
+  transform-origin: 47.75% 47.8%;
+}
+.mechanism,
+.watch-rim,
+.timepiece .face-crop {
+  display: none;
+}
+.rim {
+  mask-image: radial-gradient(
+    circle closest-side at 47.75% 47.8%,
+    transparent 87%,
+    black 88% 97%,
+    transparent 98%
+  ) !important;
+}
+.face-crop {
+  clip-path: circle(32.9% at 47.75% 47.8%);
+}
+.chapter-part {
+  display: block;
+  flex: none;
+  width: clamp(64px, 7vw, 110px);
+  aspect-ratio: 1;
+  position: relative;
+}
+.chapter-part :is(img, svg),
+.work-title h2 .chapter-part svg {
+  width: 100%;
+  height: 150%;
+  position: absolute;
+  left: 2.25%;
+  top: -21.7%;
+  filter: hue-rotate(var(--hue, 0deg));
+}
+.chapter-part svg,
+.work-title h2 .chapter-part svg {
+  filter: none;
+}
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.heading h2 {
+  margin: 0;
+}
+@media (max-width: 700px) {
+  .chapter-part {
+    width: 48px;
+  }
+  .heading h2 {
+    font-size: clamp(30px, 7.5vw, 42px);
+  }
+  .work-title h2 {
+    font-size: clamp(26px, 7.6vw, 40px);
+    gap: 10px;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .stage > .timepiece {
+      --spread: 31vw;
+      filter: none;
+    }
+    .stage > .timepiece :is(.watch-case, .watch-face, .watch-rim) {
+      animation: separate linear both;
+      animation-timeline: --intro;
+      animation-range: contain 12% contain 86%;
+      filter: drop-shadow(5px 10px 10px #0009);
+    }
+    .watch-case {
+      --position: translateX(calc(-1 * var(--spread))) rotate(-12deg) scale(0.9);
+    }
+    .watch-face {
+      --position: scale(1.12);
+    }
+    .watch-rim {
+      --position: translateX(var(--spread)) rotate(55deg) scale(0.92);
+    }
+    #contact :is(.mechanism, .watch-rim, .face-crop),
+    .stage > .timepiece :is(.mechanism, .watch-rim, .face-crop) {
+      display: block;
+    }
+    .stage > .timepiece .mechanism {
+      animation: uncover linear both;
+      animation-timeline: --intro;
+      animation-range: contain 12% contain 22%;
+    }
+    .stage > .timepiece :is(.strap, .customize) {
+      animation: fade-part linear both;
+      animation-timeline: --intro;
+      animation-range: contain 0% contain 28%;
+    }
+    .stage > .timepiece .pinion {
+      animation: wind linear both;
+      animation-timeline: --intro;
+      animation-range: contain 12% exit 100%;
+    }
+    .chapter-part {
+      animation: arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 37%;
+    }
+    .chapter-part .pinion {
+      animation: wind linear both;
+      animation-timeline: view();
+    }
+    .pinion.reverse {
+      animation-direction: reverse !important;
+    }
+    @keyframes separate {
+      0% {
+        transform: none;
+      }
+      18% {
+        transform: scale(1.09);
+      }
+      100% {
+        transform: var(--position);
+      }
+    }
+    @keyframes uncover {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+    @keyframes fade-part {
+      to {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+    @keyframes wind {
+      to {
+        transform: rotate(240deg);
+      }
+    }
+    @keyframes arrive {
+      from {
+        transform: translateY(60%) rotate(-105deg) scale(0.6);
+      }
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) and (max-aspect-ratio: 9/10) {
+    .stage > .timepiece .watch-case {
+      --position: translate(-18vw, -24svh) rotate(-28deg) scale(0.85);
+    }
+    .stage > .timepiece .watch-face {
+      --position: translateX(14vw) scale(1.18);
+    }
+    .stage > .timepiece .watch-rim {
+      --position: translate(-15vw, 24svh) rotate(60deg) scale(0.88);
+    }
+  }
+}
+.part-names {
+  display: none;
+}
+#contact .timepiece {
+  width: clamp(86px, 10vw, 144px);
+  margin-bottom: 24px;
+}
+#contact .strap {
+  display: none;
+}
+#contact .block {
+  padding-top: 9svh;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .part-names {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      position: absolute;
+      inset: auto 3.5% 10%;
+      text-align: center;
+      color: var(--accent);
+      font: 12px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      pointer-events: none;
+      animation: uncover linear both;
+      animation-timeline: --intro;
+      animation-range: contain 72% contain 95%;
+    }
+    #contact .timepiece {
+      view-timeline: --rebuild;
+      view-timeline-inset: 0;
+    }
+    #contact .timepiece :is(.watch-case, .watch-face, .watch-rim) {
+      animation: assemble linear both;
+      animation-timeline: --rebuild;
+      animation-range: entry 0% cover 31%;
+    }
+    #contact .watch-case {
+      --position: translateX(-25vw) rotate(-45deg);
+    }
+    #contact .watch-rim {
+      --position: translateX(25vw) rotate(90deg);
+    }
+    #contact .watch-face {
+      --position: scale(1.15);
+    }
+    @keyframes assemble {
+      from {
+        transform: var(--position);
+      }
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) and (max-aspect-ratio: 9/10) {
+    .part-names {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      inset: calc(50% - 24svh - 7px) 12%;
+      font-size: 11px;
+    }
+    .part-names span {
+      align-self: end;
+    }
+    .part-names span:nth-child(2) {
+      align-self: start;
+    }
+  }
+}
+
+/* Centre the taller hero while it pins on a short landscape screen. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (max-height: 639px) and (orientation: landscape) {
+    #top {
+      --offset: min(0px, calc(50svh - 320px));
+      view-timeline-inset: var(--offset);
+    }
+    .stage {
+      top: var(--offset);
+    }
+    .part-names {
+      bottom: calc(8svh - var(--offset));
+    }
+    .stage > .timepiece {
+      width: min(26vw, 43svh);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) and (max-width: 600px) and (orientation: landscape) {
+    #top {
+      --offset: min(0px, calc(50svh - 295px));
+    }
+  }
+}

@@ -12,7 +12,7 @@ const finishes = [
 ];
 const faces = { Classic: Clock3, Orbit, Digital: Binary };
 const faceKey = 'portfolio-dial';
-function savedFace() {
+export function savedFace() {
   try {
     const value = localStorage.getItem(faceKey);
     if (Object.hasOwn(faces, value)) return value;
@@ -34,8 +34,7 @@ function savedFinish() {
   }
 }
 
-export default function WatchStudio() {
-  const [face, setFace] = useState(savedFace);
+export default function WatchStudio({ face, setFace }) {
   const [index, select] = useState(savedFinish);
   const [name, hex, hue] = finishes[index];
   const trigger = useRef(null);

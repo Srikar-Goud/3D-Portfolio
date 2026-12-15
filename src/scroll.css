@@ -383,7 +383,7 @@ h1 span + span {
   @media (prefers-reduced-motion: no-preference) {
     /* Keep normal wheel, keyboard and touch scrolling. Only the artwork pins. */
     #top {
-      height: max(790px, 146svh);
+      height: max(920px, 188svh);
       view-timeline-name: --intro;
       view-timeline-inset: 0;
     }
@@ -392,7 +392,6 @@ h1 span + span {
       top: 0;
     }
     .stage h1 span,
-    .stage > .timepiece,
     .frame,
     .dock {
       animation: depart linear both;
@@ -401,19 +400,15 @@ h1 span + span {
     }
     .stage h1 span {
       --end: translateX(-88%);
-      animation-range: contain 0% contain 90%;
+      animation-range: contain 0% contain 42%;
     }
     .stage h1 span + span {
       --end: translateX(88%);
     }
-    .stage > .timepiece {
-      --end: scale(1.65);
-      animation-name: zoom;
-    }
     .frame,
     .dock {
       --end: translateY(-15px);
-      animation-range: contain 0% contain 38%;
+      animation-range: contain 0% contain 23%;
     }
     .project {
       view-timeline-name: --project;
@@ -497,18 +492,6 @@ h1 span + span {
         transform: var(--end);
         opacity: 0;
         visibility: hidden;
-      }
-    }
-    @keyframes zoom {
-      0% {
-        transform: scale(1);
-      }
-      65% {
-        opacity: 1;
-      }
-      100% {
-        transform: var(--end);
-        opacity: 0.12;
       }
     }
     @keyframes enter {

@@ -21,8 +21,9 @@ import {
 } from 'lucide-react';
 import '@fontsource-variable/geist';
 import { openHero } from './openHero';
-import { LocalTime } from './Watch';
-import WatchStudio from './WatchStudio';
+import { LocalTime, Watch } from './Watch';
+import { Part } from './Movement';
+import WatchStudio, { savedFace } from './WatchStudio';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import {
   projects,
@@ -39,6 +40,7 @@ import './styles.css';
 import './effects.css';
 import './scroll.css';
 import './watch-studio.css';
+import './assembly.css';
 
 const resume = '/Nemuri-Srikar-Goud-Resume.pdf';
 const email = 'nemurisrikargoud@gmail.com';
@@ -156,7 +158,7 @@ function Socials() {
     </div>
   );
 }
-function Hero() {
+function Hero({ face, setFace }) {
   useLayoutEffect(openHero, []);
   return (
     <section id="top">
@@ -186,7 +188,12 @@ function Hero() {
           <span>SRI</span>
           <span>KAR</span>
         </h1>
-        <WatchStudio />
+        <WatchStudio face={face} setFace={setFace} />
+        <div className="part-names" aria-hidden="true">
+          <span>Movement</span>
+          <span>Dial</span>
+          <span>Bezel</span>
+        </div>
         <div className="dock">
           <a href="#work">
             View work <ArrowDown size={15} />
@@ -203,10 +210,11 @@ function Hero() {
     </section>
   );
 }
-function Heading({ children }) {
+function Heading({ children, part }) {
   return (
     <div className="heading">
       <h2>{children}</h2>
+      <Part name={part} />
     </div>
   );
 }
@@ -223,7 +231,7 @@ function About() {
   return (
     <section id="about" className="wrap block">
       <div className="silk" aria-hidden="true" />
-      <Heading>From circuits to software</Heading>
+      <Heading part="gear">From circuits to software</Heading>
       <p>
         I'm Srikar, a 2026 Electronics and Communication Engineering graduate
         from Hyderabad. I like working across the whole product, from sketching
@@ -329,7 +337,7 @@ function Project({ project, preview }) {
 function Background() {
   return (
     <section id="experience" className="wrap block">
-      <Heading>Experience & education</Heading>
+      <Heading part="hands">Experience & education</Heading>
       {experience.map((item) => (
         <article className="row" key={item.company}>
           <small>{item.period}</small>
@@ -365,7 +373,7 @@ function Credentials({ preview }) {
   const [all, setAll] = useState(false);
   return (
     <section id="credentials" className="wrap block">
-      <Heading>Certifications</Heading>
+      <Heading part="bezel">Certifications</Heading>
       <div className="grid">
         {certificates.slice(0, all ? certificates.length : 3).map((c) => (
           <button
@@ -437,16 +445,20 @@ function Preview({ item, close }) {
   );
 }
 function App() {
+  const [face, setFace] = useState(savedFace);
   const [item, preview] = useState(null);
   return (
     <>
       <Header />
       <Motion />
       <main>
-        <Hero />
+        <Hero face={face} setFace={setFace} />
         <section className="wrap block" id="work">
           <div className="work-title">
-            <h2>Selected work</h2>
+            <h2>
+              <Part name="movement" />
+              Selected work
+            </h2>
             <a href="#archive">
               Project index <ArrowDown size={15} />
             </a>
@@ -462,7 +474,7 @@ function App() {
         <Background />
         <Credentials preview={preview} />
         <section className="wrap block" id="playground">
-          <Heading>After hours</Heading>
+          <Heading part="dial">After hours</Heading>
           <div className="scene">
             <Sunset />
             <div className="caption">
@@ -473,6 +485,12 @@ function App() {
         </section>
         <section id="contact">
           <div className="wrap block">
+            <Watch
+              face={face}
+              href="#top"
+              aria-label="Back to top"
+              data-follow="Back to top"
+            />
             <h2>
               Let’s <em>talk.</em>
             </h2>
