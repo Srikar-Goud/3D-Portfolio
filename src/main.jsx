@@ -231,11 +231,14 @@ function About() {
   return (
     <section id="about" className="wrap block">
       <div className="silk" aria-hidden="true" />
-      <Heading part="gear">From circuits to software</Heading>
+      <Heading part="gear">About me</Heading>
       <p>
-        I'm Srikar, a 2026 Electronics and Communication Engineering graduate
-        from Hyderabad. I like working across the whole product, from sketching
-        a checkout flow to building the API behind it.
+        I’m Srikar, a full-stack developer based in Hyderabad. I build
+        interfaces and the services behind them. In{' '}
+        <a href="https://github.com/Srikar-Goud/MindSync">MindSync</a>, I keep
+        multiplayer rounds moving when someone goes offline. In{' '}
+        <a href="https://github.com/Srikar-Goud/OpsMind">OpsMind</a>, I help
+        engineers trace AI recommendations back to past incidents.
       </p>
       <div className="grid" id="skills">
         {[
@@ -321,6 +324,17 @@ function Project({ project, preview }) {
         </small>
         <h3>{title}</h3>
         <p>{description}</p>
+        <p className="decision">{project.decision}</p>
+        {project.tutorial && (
+          <a
+            className="reference"
+            href={project.tutorial}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Original tutorial <ArrowUpRight size={15} />
+          </a>
+        )}
         <Tags items={stack} />
         <div className="actions">
           <a href={href} target="_blank" rel="noreferrer">
@@ -345,7 +359,18 @@ function Background() {
             <h3>{item.role}</h3>
             <strong>{item.company}</strong>
             <p>{item.description}</p>
-            <Tags items={item.stack} />
+            {item.stack && <Tags items={item.stack} />}
+            {item.href && (
+              <a
+                className="reference"
+                href={item.href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {item.link}
+                <ArrowUpRight size={15} />
+              </a>
+            )}
           </div>
         </article>
       ))}

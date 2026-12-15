@@ -2,12 +2,14 @@ export const projects = [
   {
     number: '01',
     title: 'ShopMyUniform',
-    subtitle: 'AI E-Commerce Platform',
+    subtitle: 'School uniform store',
     description:
-      'A full-stack uniform marketplace with school-based catalogs, cart, checkout, order tracking and a Gemini-powered customer-support agent connected to live MongoDB data.',
-    stack: ['React', 'Node.js', 'Express', 'MongoDB', 'Gemini API'],
-    href: 'https://shopmyuniform1.vercel.app/',
+      'Parents can find their school’s catalog, order uniforms and ask a Gemini assistant about sizes or delivery.',
+    decision:
+      'Order status changes after checkout, so I gave Gemini tools to look up current order records in MongoDB.',
+    stack: ['React', 'Node.js', 'MongoDB', 'Gemini'],
     github: 'https://github.com/Srikar-Goud/shopmyuniform',
+    href: 'https://shopmyuniform1.vercel.app/',
     images: [
       '/projects/shopmyuniform-home.png',
       '/projects/shopmyuniform-orders.png',
@@ -16,27 +18,33 @@ export const projects = [
   },
   {
     number: '02',
-    title: 'Applicant Tracking System',
-    subtitle: 'AI Resume Intelligence',
+    title: 'Fairway Forward',
+    subtitle: 'Digital Heroes assignment',
     description:
-      'A React application using Puter.js for authentication and storage, AI-driven resume scoring against job descriptions, and Zustand for global state.',
-    stack: ['React', 'Puter.js', 'Zustand', 'AI'],
-    github: 'https://github.com/Srikar-Goud/ai-resume-analyzer',
-    href: 'https://puter.com/app/jsm-ai-resume-analyzer-87',
+      'Golfers enter scores, choose a charity and track their participation in monthly draws.',
+    decision:
+      'Only the five most recent scores count. I used a PostgreSQL trigger to enforce that rule even when members enter rounds out of order.',
+    stack: ['React', 'Supabase', 'PostgreSQL'],
+    github: 'https://github.com/Srikar-Goud/fairway-forward',
+    href: 'https://fairway-forward-nine.vercel.app/',
     images: [
-      '/projects/resume-analyzer-dashboard.png',
-      '/projects/resume-analyzer-loading.png',
+      '/projects/fairway-home.png',
+      '/projects/fairway-dashboard.png',
+      '/projects/fairway-charities.png',
     ],
   },
   {
     number: '03',
-    title: 'Real-Time Chat',
-    subtitle: 'Full-Stack Communication',
+    title: 'Talkly',
+    subtitle: 'Real-time chat · Tutorial adaptation',
     description:
-      'A real-time messaging platform with online presence, Socket.IO communication, JWT authentication, bcrypt password hashing and indexed MongoDB message history.',
-    stack: ['React', 'Node.js', 'Socket.IO', 'MongoDB'],
+      'A messaging app based on Burak Örkmez’s MERN chat tutorial. I added conversation links, tab history and local database profiling.',
+    decision:
+      'To make Back and Forward reopen the right conversation, I store the active chat or tab in the URL.',
+    stack: ['React', 'Socket.IO', 'MongoDB'],
     github: 'https://github.com/Srikar-Goud/Realtime-Chat',
     href: 'https://realtime-chat-1-izcu.onrender.com/',
+    tutorial: 'https://github.com/burakorkmez/fullstack-chat-app',
     images: [
       '/projects/realtime-chat-login.png',
       '/projects/realtime-chat-settings.png',
@@ -44,17 +52,19 @@ export const projects = [
   },
   {
     number: '04',
-    title: 'Fairway Forward',
-    subtitle: 'Golf Membership & Charity Platform',
+    title: 'AI Résumé Analyzer',
+    subtitle: 'Résumé feedback · Tutorial adaptation',
     description:
-      'A full-stack platform for golf memberships, monthly draws, cause discovery, contributions and an administrator control room. The current build includes member-facing flows and operational dashboards.',
-    stack: ['React', 'Supabase', 'Vercel', 'Dashboard', 'Payments'],
-    href: 'https://fairway-forward-nine.vercel.app/',
-    github: 'https://github.com/Srikar-Goud/fairway-forward',
+      'A JavaScript Mastery tutorial build that compares a résumé with a job description. I revised the upload screen and switched feedback to Claude Sonnet 4.',
+    decision:
+      'To help applicants catch the wrong résumé before analysis, I show the selected PDF’s name and size with a remove button.',
+    stack: ['React', 'Puter.js', 'Zustand'],
+    github: 'https://github.com/Srikar-Goud/ai-resume-analyzer',
+    href: 'https://puter.com/app/jsm-ai-resume-analyzer-87',
+    tutorial: 'https://github.com/adrianhajdin/ai-resume-analyzer',
     images: [
-      '/projects/fairway-home.png',
-      '/projects/fairway-dashboard.png',
-      '/projects/fairway-charities.png',
+      '/projects/resume-analyzer-dashboard.png',
+      '/projects/resume-analyzer-loading.png',
     ],
   },
 ];
@@ -74,12 +84,31 @@ export const skills = [
 
 export const experience = [
   {
-    period: 'JUN 2025 — OCT 2025',
+    period: 'JUN 2025 — DEC 2025',
     role: 'Frontend Web Developer Intern',
     company: 'Raise Digital · Hyderabad',
     description:
-      'Worked on front-end web development and completed a single-page website project during the program.',
-    stack: ['HTML', 'CSS', 'JavaScript', 'Responsive UI'],
+      'I built 10+ responsive React components and worked with the backend team to connect them to 5+ REST APIs. I split the frontend bundle and lazy-loaded components to reduce the code needed on first load.',
+    stack: ['React', 'JavaScript', 'CSS', 'REST APIs'],
+    href: '/Nemuri-Srikar-Goud-Resume.pdf',
+    link: 'View résumé',
+  },
+  {
+    period: 'MAR 2025',
+    role: 'Electronics internship',
+    company: 'Ambest Technovation · Hyderabad',
+    description:
+      'My project explored how to reduce static power consumption in idle circuits using reconfigurable power switches that tolerate manufacturing variation.',
+    stack: ['Circuit design', 'Static power', 'Multi-mode switches'],
+  },
+  {
+    period: 'JUL 2024 — AUG 2024',
+    role: 'Front-end development program',
+    company: 'Raise Digital',
+    description:
+      'I built a single-page website for the program’s final project.',
+    href: '/certificates/raise-digital-web-development.pdf',
+    link: 'Project completion certificate',
   },
 ];
 

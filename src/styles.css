@@ -132,6 +132,12 @@ p {
   max-width: 650px;
   margin-top: 12px;
 }
+#about > p a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+}
 #about > p {
   font-size: clamp(17px, 1.4vw, 21px);
   letter-spacing: -0.024em;
@@ -145,8 +151,7 @@ strong {
 .social,
 .controls,
 .tags,
-.filters label,
-.filters div {
+.filters label {
   display: flex;
   align-items: center;
 }
@@ -296,13 +301,30 @@ h3 {
   width: 190px;
   color: inherit;
 }
-.filters div {
-  gap: 22px;
+.filters [role='status'] {
+  font: 13px var(--mono);
+  color: var(--muted);
 }
-.filters button[aria-pressed='true'] {
+.repo strong {
+  display: block;
+  margin-bottom: 4px;
+}
+.decision {
+  border-left: 2px solid var(--accent);
+  padding-left: 16px;
+  color: var(--ink);
+}
+.reference {
   color: var(--accent);
+  font-size: 14px;
+  margin-top: 16px;
+}
+.reference:hover {
   text-decoration: underline;
-  text-underline-offset: 6px;
+}
+noscript a {
+  color: #cdfc48;
+  text-decoration: underline;
 }
 .repo {
   display: grid;
@@ -544,11 +566,6 @@ footer {
   }
   .block {
     padding: 48px 0;
-  }
-  .filters div {
-    gap: 14px;
-    font-size: 14px;
-    flex-wrap: wrap;
   }
   .repo a {
     font-size: 14px;

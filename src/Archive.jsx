@@ -2,63 +2,54 @@ import React, { useRef, useState } from 'react';
 import { ArrowUpRight, Github, Search } from 'lucide-react';
 import { projects } from './data';
 
+const featured = projects.map((p) => ({
+  name: p.title,
+  github: p.github,
+  url: p.href,
+  description: p.subtitle,
+  decision: p.decision,
+}));
 const repositories = [
-  [
-    'OpsMind',
-    'AI-assisted incident investigation and resolution history',
-    'Apps',
-  ],
-  [
-    'MindSync',
-    'A hidden-role game for 3–8 players',
-    'Apps',
-    'https://mindsync-handshake.netlify.app/',
-  ],
-  [
-    'SocialPage',
-    'A social feed built with React, Express and MongoDB',
-    'Apps',
-    'https://social-page-sigma.vercel.app',
-  ],
-  [
-    'Real-Time-Live-poll',
-    'Live voting and moderation in PHP and MySQL',
-    'Apps',
-  ],
-  ['mern-thinkboard', 'A full-stack notes app', 'Apps'],
-  [
-    'RPG-Game',
-    'A browser-based role-playing game',
-    'Apps',
-    'https://srikar-goud.github.io/RPG-Game/',
-  ],
-  ...projects.map((p) => [
-    p.github.split('/').pop(),
-    p.subtitle,
-    'Apps',
-    p.href,
-  ]),
-  [
-    '3D-Portfolio',
-    'The portfolio you’re exploring',
-    'Web',
-    'https://3-d-portfolio-one-theta.vercel.app/',
-  ],
-  ['Portfolio', 'My earlier HTML portfolio', 'Web'],
-  [
-    'Html-with-CSS-Projects',
-    'HTML and CSS examples',
-    'Web',
-    'https://html-with-css-projects.vercel.app',
-  ],
-  ['superrdev-patch-exercise', 'Full-stack task tracker exercise', 'Practice'],
-  ['LeetCode', 'Algorithm practice in Java', 'Practice'],
-  ['GFG', 'GeeksforGeeks solutions', 'Practice'],
-  ['Java-Codes', 'Java programming examples', 'Practice'],
-  ['JavaScript', 'String processing exercises', 'Practice'],
-  ['BlackBucks', 'Coding exercises', 'Practice'],
-  ['ConverseAilabs', 'Empty repository', 'Empty'],
-  ['Fairway_Forward', 'Empty repository', 'Empty'],
+  featured[0],
+  {
+    name: 'MindSync',
+    github: 'https://github.com/Srikar-Goud/MindSync',
+    url: 'https://mindsync-handshake.netlify.app/',
+    description: 'Multiplayer hidden-role game',
+    decision:
+      'One idle player could stall a round, so I gave each phase a server-side deadline and a default action for missing votes.',
+  },
+  {
+    name: 'OpsMind',
+    github: 'https://github.com/Srikar-Goud/OpsMind',
+    description: 'AI incident investigation',
+    decision:
+      'To let engineers audit an AI suggestion later, I saved its supporting evidence alongside the recommendation.',
+  },
+  {
+    name: 'Watch portfolio',
+    github: 'https://github.com/Srikar-Goud/3D-Portfolio',
+    description: 'Interactive portfolio',
+    decision:
+      'To keep keyboard and touch scrolling native, I tied the watch assembly to CSS scroll timelines and provided a static fallback.',
+  },
+  {
+    name: 'LivePoll',
+    github: 'https://github.com/Srikar-Goud/Real-Time-Live-poll',
+    description: 'Live voting and moderation',
+    decision:
+      'To let someone correct a vote without counting it twice, I paired the moderator’s IP reset with a rollback of the old vote.',
+  },
+  featured[1],
+  {
+    name: 'TaskSocial',
+    github: 'https://github.com/Srikar-Goud/SocialPage',
+    url: 'https://social-page-sigma.vercel.app',
+    description: 'TaskPlanet social feed assignment',
+    decision:
+      'The brief allowed only two MongoDB collections, so I embedded comments and likes in each post.',
+  },
+  ...featured.slice(2),
 ];
 const shots = projects.map((p) => p.images[0]);
 function PhotoTrail() {
@@ -111,15 +102,12 @@ function PhotoTrail() {
 }
 
 export default function Archive() {
-  const [expanded, setExpanded] = useState(false);
   const [query, setQuery] = useState('');
-  const [group, setGroup] = useState('All');
-  const rows = repositories.filter(
-    ([name, description, type]) =>
-      (group === 'All' || group === type) &&
-      (name + ' ' + description)
-        .toLowerCase()
-        .includes(query.trim().toLowerCase()),
+  const rows = repositories.filter(({ name, description, decision, github }) =>
+    [name, description, decision, github.split('/').pop()]
+      .join(' ')
+      .toLowerCase()
+      .includes(query.trim().toLowerCase()),
   );
   return (
     <div id="archive">
@@ -129,64 +117,40 @@ export default function Archive() {
           <Search size={17} />
           <input
             type="search"
-            aria-label="Search repositories"
-            placeholder="Search repositories"
+            aria-label="Search projects"
+            placeholder="Search projects"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
         </label>
-        <div>
-          {['All', 'Apps', 'Web', 'Practice', 'Empty'].map((type) => (
-            <button
-              key={type}
-              aria-pressed={type === group}
-              onClick={() => setGroup(type)}
-            >
-              {type}
-            </button>
-          ))}
-        </div>
+        <span role="status">
+          {rows.length} of {repositories.length} projects
+        </span>
       </div>
-      {!rows.length && (
-        <p role="status">No matches. Try another project name or category.</p>
-      )}
-      {rows
-        .slice(0, expanded || query || group !== 'All' ? rows.length : 5)
-        .map(([name, description, type, url]) => (
-          <div className="repo" key={name}>
+      {!rows.length && <p>No matches. Try another name or keyword.</p>}
+      {rows.map(({ name, description, decision, url, github }) => (
+        <div className="repo" key={github}>
+          <a href={github} target="_blank" rel="noreferrer">
+            <Github size={18} />
+            {name}
+            <ArrowUpRight size={15} />
+          </a>
+          <span>
+            <strong>{description}</strong>
+            {decision}
+          </span>
+          {url && (
             <a
-              href={'https://github.com/Srikar-Goud/' + name}
+              href={url}
               target="_blank"
               rel="noreferrer"
+              aria-label={'Open ' + name}
             >
-              <Github size={18} />
-              {name}
-              <ArrowUpRight size={15} />
+              Live <ArrowUpRight size={16} />
             </a>
-            <span>{description}</span>
-            {url && (
-              <a
-                href={url}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={'Open ' + name}
-              >
-                Live <ArrowUpRight size={16} />
-              </a>
-            )}
-          </div>
-        ))}
-      {!query && group === 'All' && (
-        <button
-          className="more"
-          aria-expanded={expanded}
-          onClick={() => setExpanded(!expanded)}
-        >
-          {expanded
-            ? 'Show fewer'
-            : 'Show all ' + repositories.length + ' repositories'}
-        </button>
-      )}
+          )}
+        </div>
+      ))}
     </div>
   );
 }

@@ -6,7 +6,7 @@ React and Vite portfolio covering full-stack engineering, UI/UX development and 
 - Click the watch to open the color studio. Combine the Classic, Orbit or Digital dial with six finishes. Each finish changes the dial, site palette and cursor light. The choice is stored locally in the browser. Select Classic and Electric lime to restore the original watch.
 - The watch in the opening section displays Hyderabad time. In browsers with CSS view timelines, scrolling separates the watch into its movement, dial and bezel. Individual pieces rotate into the section headings. The watch reassembles at Contact and links back to the top. The Playground section contains a sunset scene. Select the glass sculpture to fracture its surface, or tap the lake for ripples. A cursor light, context labels and a screenshot trail respond to mouse input.
 - Scrolling darkens the sunset, moves the silk backdrop and fills the skill icons in browsers supporting CSS view timelines. Gallery controls turn pages. Reduced motion keeps the content accessible without these effects.
-- A searchable snapshot of 21 public GitHub repositories, including two empty repositories. Update the list in `src/Archive.jsx` when publishing new projects.
+- The searchable index features nine projects. Update the selection in `src/Archive.jsx`. Social metadata and a no-JavaScript summary live in `index.html`. The 1200 × 630 link preview is `public/portfolio-card.jpg`.
 - Four project galleries with screenshot previews, source code and live links.
 - Experience, education, coding profiles, résumé and twelve credentials with PDF links.
 
