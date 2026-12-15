@@ -31,8 +31,11 @@ import {
   codingPlatforms,
   certificates,
 } from './data';
-import Space from './Space';
+import { Sunset, Motion } from './Motion';
+import Archive from './Archive';
+
 import './styles.css';
+import './effects.css';
 
 const resume = '/Nemuri-Srikar-Goud-Resume.pdf';
 const email = 'nemurisrikargoud@gmail.com';
@@ -40,6 +43,7 @@ const links = {
   top: 'Home',
   about: 'About',
   work: 'Work',
+  archive: 'Index',
   experience: 'Experience',
   credentials: 'Credentials',
 };
@@ -49,20 +53,31 @@ function Header() {
   const [active, setActive] = useState('top');
   const button = useRef(null);
   useEffect(() => {
-    const sections = [...document.querySelectorAll('main > section')];
+    const sections = [...document.querySelectorAll('main > section, #archive')];
+    let positions = [];
+    function measure() {
+      positions = sections.map((section) => ({
+        id: section.id,
+        top: section.getBoundingClientRect().top + scrollY,
+      }));
+      update();
+    }
     function update() {
       setActive(
-        sections
-          .filter(
-            (s) => s.getBoundingClientRect().top <= window.innerHeight * 0.32,
-          )
+        positions
+          .filter((s) => s.top <= scrollY + window.innerHeight * 0.32)
           .at(-1)?.id || 'top',
       );
       setSolid(scrollY > 40);
     }
-    update();
+    const observer = new ResizeObserver(measure);
+    sections.forEach((s) => observer.observe(s));
+    measure();
     window.addEventListener('scroll', update);
-    return () => window.removeEventListener('scroll', update);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', update);
+    };
   }, []);
   return (
     <header
@@ -155,7 +170,7 @@ function LocalTime() {
 function Hero() {
   return (
     <section id="top">
-      <Space />
+      <Sunset />
       <div className="wrap hero">
         <div className="intro">
           <div className="status">
@@ -170,8 +185,8 @@ function Hero() {
             Full-Stack Engineer <b>✦</b> UI/UX Developer <b>✦</b> AI Engineer
           </div>
           <p>
-            I build full-stack web apps with intuitive interfaces and AI
-            features that solve everyday problems.
+            I build interfaces, APIs and AI tools, from real-time chat to
+            shopping assistants that check live inventory.
           </p>
           <div className="actions">
             <a className="btn primary" href="#work">
@@ -218,6 +233,7 @@ function Tags({ items }) {
 function About() {
   return (
     <section id="about" className="wrap block">
+      <div className="silk" aria-hidden="true" />
       <Heading number="01" label="About">
         From circuits to software
       </Heading>
@@ -261,11 +277,18 @@ function Project({ project, preview }) {
   const { title, images, stack, href, github, description, subtitle, number } =
     project;
   const [index, setIndex] = useState(0);
+  const [page, setPage] = useState(null);
+  function turn(direction) {
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+      setPage({ index, direction });
+    setIndex((index + direction + images.length) % images.length);
+  }
   return (
     <article className="project">
       <div className="gallery">
         <button
           className="shot"
+          data-follow="Enlarge"
           aria-label={'Enlarge ' + title + ' screenshot'}
           onClick={() => preview({ title, image: images[index] })}
         >
@@ -274,24 +297,25 @@ function Project({ project, preview }) {
             alt={title + ' screenshot ' + (index + 1)}
             loading="lazy"
           />
+          {page && (
+            <img
+              key={index}
+              className={page.direction === 1 ? 'leaf' : 'leaf reverse'}
+              src={images[page.index]}
+              alt=""
+              onAnimationEnd={() => setPage(null)}
+            />
+          )}
           <Expand size={18} />
         </button>
         <div className="controls">
-          <button
-            aria-label="Previous screenshot"
-            onClick={() =>
-              setIndex((index + images.length - 1) % images.length)
-            }
-          >
+          <button aria-label="Previous screenshot" onClick={() => turn(-1)}>
             <ChevronLeft />
           </button>
           <span aria-live="polite">
             {index + 1} / {images.length}
           </span>
-          <button
-            aria-label="Next screenshot"
-            onClick={() => setIndex((index + 1) % images.length)}
-          >
+          <button aria-label="Next screenshot" onClick={() => turn(1)}>
             <ChevronRight />
           </button>
         </div>
@@ -361,7 +385,12 @@ function Credentials({ preview }) {
       </Heading>
       <div className="grid">
         {certificates.slice(0, all ? certificates.length : 3).map((c) => (
-          <button key={c.title} className="cert" onClick={() => preview(c)}>
+          <button
+            key={c.title}
+            className="cert"
+            data-follow="View"
+            onClick={() => preview(c)}
+          >
             <img loading="lazy" src={c.image} alt="" />
             <strong>
               {c.title} <ArrowUpRight size={18} />
@@ -429,6 +458,7 @@ function App() {
   return (
     <>
       <Header />
+      <Motion />
       <main>
         <Hero />
         <About />
@@ -439,6 +469,7 @@ function App() {
           {projects.map((p) => (
             <Project project={p} preview={preview} key={p.number} />
           ))}
+          <Archive />
         </section>
         <Background />
         <Credentials preview={preview} />

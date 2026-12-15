@@ -150,29 +150,6 @@ nav a[aria-current]:after {
   isolation: isolate;
   overflow: hidden;
 }
-.space,
-.space canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-}
-.space img {
-  position: absolute;
-  left: 77%;
-  top: 50%;
-  width: min(82vw, 132vh, 1340px);
-  transform: translate(
-    calc(-50% + var(--pan, 0px)),
-    calc(-50% + var(--offset, 0px))
-  );
-  mask-image:
-    linear-gradient(90deg, transparent, #000 26%),
-    linear-gradient(0deg, transparent, #000 10% 90%, transparent);
-  mask-composite: intersect;
-  mix-blend-mode: screen;
-}
 .hero {
   display: flex;
   flex-direction: column;
@@ -512,9 +489,6 @@ footer {
   .intro p {
     max-width: 46vw;
   }
-  .space img {
-    left: 82%;
-  }
 }
 @media (max-width: 850px) {
   .bar {
@@ -613,14 +587,6 @@ footer {
     margin-top: 22px;
     gap: 10px;
     flex-wrap: wrap;
-  }
-  .space img {
-    width: 125%;
-    left: 53%;
-    top: auto;
-    bottom: 52px;
-    transform: translateX(-50%);
-    mask-image: linear-gradient(0deg, transparent, #000 16% 80%, transparent);
   }
   .meta {
     bottom: 18px;
