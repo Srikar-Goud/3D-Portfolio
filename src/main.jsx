@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useLayoutEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   ArrowUpRight,
@@ -20,6 +20,7 @@ import {
   Expand,
 } from 'lucide-react';
 import '@fontsource-variable/geist';
+import { openHero } from './openHero';
 import { Watch, LocalTime } from './Watch';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import {
@@ -154,9 +155,11 @@ function Socials() {
   );
 }
 function Hero() {
+  useLayoutEffect(openHero, []);
   return (
     <section id="top">
       <div className="stage">
+        <div className="studio" aria-hidden="true" />
         <div className="frame">
           <div className="corner nw">
             <strong>Nemuri Srikar Goud</strong>

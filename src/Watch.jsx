@@ -56,7 +56,10 @@ export function Watch() {
             />
             <path stroke="white" strokeWidth="13" d="M0 -66V-209" />
           </g>
-          <g transform={'rotate(' + ((minutes * 6) % 360) + ')'}>
+          <g
+            className="minutes"
+            transform={'rotate(' + ((minutes * 6) % 360) + ')'}
+          >
             <path
               fill="url(#metal)"
               d="M-16 43L-12 -310 0 -345 12 -310 16 43Z"

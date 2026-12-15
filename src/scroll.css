@@ -32,6 +32,11 @@ nav {
   overflow: hidden;
   display: grid;
   place-items: center;
+}
+.studio {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background:
     radial-gradient(
       ellipse 67% 68% at 7% 0%,
@@ -526,4 +531,14 @@ h1 span + span {
     animation-range: entry 0% cover 30%;
     --from: translateY(35px) scale(0.96);
   }
+}
+
+.opening #top {
+  background: #000;
+}
+.opening :is(.flash, .follow, .pour) {
+  visibility: hidden;
+}
+.opening .timepiece {
+  transform-origin: 47.75% 47.8%;
 }
