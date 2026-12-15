@@ -145,12 +145,13 @@ export function Motion() {
     label = useRef(null),
     level = useRef(null);
   useEffect(() => {
-    const hero = document.querySelector('#top');
+    const hero = document.querySelector('.scene');
     const sky = hero.querySelector('.night');
     const silk = document.querySelector('.silk');
     const preference = matchMedia('(prefers-reduced-motion: reduce)');
     let pending = 0,
       height,
+      sceneTop,
       range,
       silkStart,
       silkHeight;
@@ -160,7 +161,10 @@ export function Motion() {
       level.current.style.transform =
         'scaleY(' + Math.min(1, Math.max(0, y / range)) + ')';
       if (preference.matches) return;
-      const t = Math.min(1, Math.max(0, y / height));
+      const t = Math.min(
+        1,
+        Math.max(0, (y - sceneTop + innerHeight * 0.38) / height),
+      );
       sky.style.opacity = t;
       silk.style.transform =
         'translateY(' +
@@ -172,6 +176,7 @@ export function Motion() {
     }
     function measure() {
       height = hero.offsetHeight;
+      sceneTop = hero.getBoundingClientRect().top + scrollY;
       range = Math.max(1, document.body.scrollHeight - innerHeight);
       silkStart = silk.parentElement.offsetTop - innerHeight;
       silkHeight = innerHeight + silk.parentElement.offsetHeight;
@@ -185,7 +190,7 @@ export function Motion() {
       const pos = 'translate3d(' + e.clientX + 'px,' + e.clientY + 'px,0)';
       light.current.style.transform = pos;
       label.current.style.transform = pos;
-      light.current.style.opacity = 1;
+      light.current.style.opacity = e.target.closest('.scene') ? 1 : 0;
     }
     function hide() {
       light.current.style.opacity = 0;

@@ -4,7 +4,7 @@ import {
   ArrowUpRight,
   ArrowUp,
   ArrowDown,
-  Download,
+  FileText,
   Github,
   Linkedin,
   Mail,
@@ -16,13 +16,15 @@ import {
   Layers,
   Code2,
   BrainCircuit,
-  Mouse,
+  FolderOpen,
   Plus,
   Minus,
   Expand,
 } from 'lucide-react';
-import '@fontsource-variable/manrope';
-import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/geist';
+import '@fontsource/instrument-serif/latin-400.css';
+import '@fontsource/instrument-serif/latin-400-italic.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
 import {
   projects,
   skills,
@@ -40,16 +42,13 @@ import './effects.css';
 const resume = '/Nemuri-Srikar-Goud-Resume.pdf';
 const email = 'nemurisrikargoud@gmail.com';
 const links = {
-  top: 'Home',
-  about: 'About',
   work: 'Work',
-  archive: 'Index',
+  about: 'About',
   experience: 'Experience',
-  credentials: 'Credentials',
+  playground: 'Playground',
 };
 function Header() {
   const [open, setOpen] = useState(false);
-  const [solid, setSolid] = useState(false);
   const [active, setActive] = useState('top');
   const button = useRef(null);
   useEffect(() => {
@@ -68,7 +67,6 @@ function Header() {
           .filter((s) => s.top <= scrollY + window.innerHeight * 0.32)
           .at(-1)?.id || 'top',
       );
-      setSolid(scrollY > 40);
     }
     const observer = new ResizeObserver(measure);
     sections.forEach((s) => observer.observe(s));
@@ -81,7 +79,7 @@ function Header() {
   }, []);
   return (
     <header
-      className={open ? 'expanded' : solid ? 'solid' : ''}
+      className={open ? 'expanded' : ''}
       onKeyDown={(e) => {
         if (e.key === 'Escape') {
           setOpen(false);
@@ -99,10 +97,11 @@ function Header() {
         }}
       >
         <a className="logo" href="#top">
-          NSG<b>.</b>
+          <img alt="" src="/mark.svg" width="32" height="32" />
+          Srikar Goud
         </a>
         <a className="btn talk" href="#contact">
-          Let's talk <ArrowUpRight size={17} />
+          Get in touch <ArrowUpRight size={17} />
         </a>
         <button
           className="toggle"
@@ -119,7 +118,15 @@ function Header() {
             <a
               key={id}
               href={'#' + id}
-              aria-current={active === id ? 'location' : undefined}
+              aria-current={
+                (active === 'archive'
+                  ? 'work'
+                  : active === 'credentials'
+                    ? 'experience'
+                    : active) === id
+                  ? 'location'
+                  : undefined
+              }
             >
               {label}
             </a>
@@ -161,64 +168,58 @@ function LocalTime() {
     );
     return () => clearInterval(timer);
   }, []);
-  return (
-    <span>
-      <Globe2 size={16} /> {time} IST
-    </span>
-  );
+  return <span>{time} IST</span>;
 }
 function Hero() {
   return (
-    <section id="top">
-      <Sunset />
-      <div className="wrap hero">
-        <div className="intro">
-          <div className="status">
-            <i /> Hyderabad, India
-          </div>
-          <h1>
-            Nemuri
-            <br />
-            Srikar Goud<b>.</b>
-          </h1>
-          <div className="roles">
-            Full-Stack Engineer <b>✦</b> UI/UX Developer <b>✦</b> AI Engineer
-          </div>
-          <p>
-            I build interfaces, APIs and AI tools, from real-time chat to
-            shopping assistants that check live inventory.
-          </p>
-          <div className="actions">
-            <a className="btn primary" href="#work">
-              View my work <ArrowDown size={18} />
-            </a>
-            <a className="btn" href={resume} target="_blank" rel="noreferrer">
-              Resume <Download size={17} />
-            </a>
-          </div>
+    <section id="top" className="hero wrap">
+      <div className="intro">
+        <div className="status">
+          <Globe2 size={15} /> Hyderabad, India <span>/</span> <LocalTime />
         </div>
-        <div className="meta">
-          <Socials />
-          <a href="#about">
-            <Mouse size={18} /> Scroll to explore
+        <h1>
+          Nemuri
+          <br />
+          Srikar <em>Goud</em>
+        </h1>
+        <p>
+          I’m a <strong>full-stack engineer</strong> with a focus on{' '}
+          <strong>UI/UX</strong> and <strong>AI</strong>. I build web apps for
+          real-time chat, online shopping and résumé feedback.
+        </p>
+        <div className="actions">
+          <a className="primary" href="#work">
+            View work <ArrowDown size={17} />
           </a>
-          <LocalTime />
+          <a href={resume} target="_blank" rel="noreferrer">
+            <FileText size={18} /> Résumé <ArrowUpRight size={15} />
+          </a>
+          <Socials />
         </div>
       </div>
+      <a
+        href="#playground"
+        className="machine"
+        aria-label="Open the interactive playground"
+        data-follow="Playground ↘"
+      >
+        <img
+          src="/charminar.webp"
+          alt="A smiling computer crowned with Hyderabad’s Charminar"
+          fetchPriority="high"
+        />
+      </a>
     </section>
   );
 }
 function Heading({ number, label, children }) {
   return (
-    <>
+    <div className="heading">
       <small>
         {number} / {label}
       </small>
-      <h2>
-        {children}
-        <b>.</b>
-      </h2>
-    </>
+      <h2>{children}</h2>
+    </div>
   );
 }
 function Tags({ items }) {
@@ -234,7 +235,7 @@ function About() {
   return (
     <section id="about" className="wrap block">
       <div className="silk" aria-hidden="true" />
-      <Heading number="01" label="About">
+      <Heading number="02" label="About">
         From circuits to software
       </Heading>
       <p>
@@ -461,23 +462,42 @@ function App() {
       <Motion />
       <main>
         <Hero />
-        <About />
         <section className="wrap block" id="work">
-          <Heading number="02" label="Portfolio">
-            Selected work
-          </Heading>
-          {projects.map((p) => (
-            <Project project={p} preview={preview} key={p.number} />
-          ))}
+          <div className="work-title">
+            <h2>
+              <FolderOpen /> Selected work
+            </h2>
+            <a href="#archive">
+              Project index <ArrowDown size={15} />
+            </a>
+          </div>
+          <div className="work-grid">
+            {projects.map((p) => (
+              <Project project={p} preview={preview} key={p.number} />
+            ))}
+          </div>
           <Archive />
         </section>
+        <About />
         <Background />
         <Credentials preview={preview} />
+        <section className="wrap block" id="playground">
+          <Heading number="05" label="Playground">
+            After hours
+          </Heading>
+          <div className="scene">
+            <Sunset />
+            <div className="caption">
+              <small>01 / Sunset</small>
+              <p>Break the glass, trace the water and scroll into night.</p>
+            </div>
+          </div>
+        </section>
         <section id="contact">
           <div className="wrap block">
-            <small>05 / Contact</small>
+            <small>06 / Contact</small>
             <h2>
-              Let's work together<b>.</b>
+              Let’s work <em>together.</em>
             </h2>
             <a className="email" href={'mailto:' + email}>
               {email} <ArrowUpRight />

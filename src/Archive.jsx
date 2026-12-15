@@ -111,6 +111,7 @@ function PhotoTrail() {
 }
 
 export default function Archive() {
+  const [expanded, setExpanded] = useState(false);
   const [query, setQuery] = useState('');
   const [group, setGroup] = useState('All');
   const rows = repositories.filter(
@@ -149,30 +150,43 @@ export default function Archive() {
       {!rows.length && (
         <p role="status">No matches. Try another project name or category.</p>
       )}
-      {rows.map(([name, description, type, url]) => (
-        <div className="repo" key={name}>
-          <a
-            href={'https://github.com/Srikar-Goud/' + name}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Github size={18} />
-            {name}
-            <ArrowUpRight size={15} />
-          </a>
-          <span>{description}</span>
-          {url && (
+      {rows
+        .slice(0, expanded || query || group !== 'All' ? rows.length : 5)
+        .map(([name, description, type, url]) => (
+          <div className="repo" key={name}>
             <a
-              href={url}
+              href={'https://github.com/Srikar-Goud/' + name}
               target="_blank"
               rel="noreferrer"
-              aria-label={'Open ' + name}
             >
-              Live <ArrowUpRight size={16} />
+              <Github size={18} />
+              {name}
+              <ArrowUpRight size={15} />
             </a>
-          )}
-        </div>
-      ))}
+            <span>{description}</span>
+            {url && (
+              <a
+                href={url}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={'Open ' + name}
+              >
+                Live <ArrowUpRight size={16} />
+              </a>
+            )}
+          </div>
+        ))}
+      {!query && group === 'All' && (
+        <button
+          className="more"
+          aria-expanded={expanded}
+          onClick={() => setExpanded(!expanded)}
+        >
+          {expanded
+            ? 'Show fewer'
+            : 'Show all ' + repositories.length + ' repositories'}
+        </button>
+      )}
     </div>
   );
 }
