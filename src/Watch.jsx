@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useId } from 'react';
 
+import Dial from './Dial';
+
 const formatter = new Intl.DateTimeFormat('en-US', {
   timeZone: 'Asia/Kolkata',
   hour: '2-digit',
@@ -26,7 +28,7 @@ export function LocalTime() {
   );
 }
 
-export function Watch({ preview = false, ...props }) {
+export function Watch({ preview = false, face = 'Classic', ...props }) {
   const metal = useId();
   // The dial's pivot is at (489,734) in the original 1024 × 1536 image.
   const now = useClock();
@@ -50,45 +52,50 @@ export function Watch({ preview = false, ...props }) {
           strokeWidth="5"
           strokeLinejoin="round"
         >
-          <circle
-            className="dial-tint"
-            r="388"
-            fill="var(--accent)"
-            stroke="none"
-          />
-          <g transform={'rotate(' + ((minutes / 2) % 360) + ')'}>
-            <path
-              fill={`url(#${metal})`}
-              d="M-22 35L-16 -213 0 -241 16 -213 22 35Z"
-            />
-            <path stroke="white" strokeWidth="13" d="M0 -66V-209" />
-          </g>
-          <g
-            className="minutes"
-            transform={'rotate(' + ((minutes * 6) % 360) + ')'}
-          >
-            <path
-              fill={`url(#${metal})`}
-              d="M-16 43L-12 -310 0 -345 12 -310 16 43Z"
-            />
-            <path stroke="white" strokeWidth="10" d="M0 -75V-300" />
-          </g>
-          <g
-            className="seconds"
-            transform={'rotate(' + (seconds % 60) * 6 + ')'}
-          >
-            <path stroke="var(--accent)" strokeWidth="6" d="M0 92V-388" />
-            <rect
-              x="-9"
-              y="72"
-              width="18"
-              height="55"
+          {face !== 'Classic' && (
+            <Dial face={face} now={now} seconds={seconds} />
+          )}
+          <g display={face === 'Classic' ? undefined : 'none'}>
+            <circle
+              className="dial-tint"
+              r="388"
               fill="var(--accent)"
               stroke="none"
             />
+            <g transform={'rotate(' + ((minutes / 2) % 360) + ')'}>
+              <path
+                fill={`url(#${metal})`}
+                d="M-22 35L-16 -213 0 -241 16 -213 22 35Z"
+              />
+              <path stroke="white" strokeWidth="13" d="M0 -66V-209" />
+            </g>
+            <g
+              className="minutes"
+              transform={'rotate(' + ((minutes * 6) % 360) + ')'}
+            >
+              <path
+                fill={`url(#${metal})`}
+                d="M-16 43L-12 -310 0 -345 12 -310 16 43Z"
+              />
+              <path stroke="white" strokeWidth="10" d="M0 -75V-300" />
+            </g>
+            <g
+              className="seconds"
+              transform={'rotate(' + (seconds % 60) * 6 + ')'}
+            >
+              <path stroke="var(--accent)" strokeWidth="6" d="M0 92V-388" />
+              <rect
+                x="-9"
+                y="72"
+                width="18"
+                height="55"
+                fill="var(--accent)"
+                stroke="none"
+              />
+            </g>
+            <circle r="21" fill={`url(#${metal})`} />
+            <circle r="9" fill="var(--accent)" stroke="none" />
           </g>
-          <circle r="21" fill={`url(#${metal})`} />
-          <circle r="9" fill="var(--accent)" stroke="none" />
         </g>
       </svg>
       {!preview && <span className="customize">Customize</span>}

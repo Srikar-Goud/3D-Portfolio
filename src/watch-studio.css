@@ -276,3 +276,59 @@
     margin: 6px 0 14px;
   }
 }
+
+.custom-dial {
+  font-family: var(--mono);
+  animation: dial-in 0.38s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+@keyframes dial-in {
+  from {
+    opacity: 0.45;
+    transform: rotate(-8deg) scale(0.96);
+  }
+}
+.dial-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 24px;
+}
+.dial-options button {
+  padding: 13px 0;
+  font-size: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.dial-options button[aria-pressed='true'] {
+  color: var(--accent);
+  border-color: currentColor;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+@media (max-width: 960px) {
+  .dial-options button {
+    font-size: 12px;
+    gap: 4px;
+  }
+}
+@media (max-height: 680px) {
+  .finish-controls p {
+    display: none;
+  }
+  .dial-options {
+    margin-bottom: 10px;
+  }
+  .dial-options button {
+    padding: 9px 0;
+  }
+  .finish-controls .finishes {
+    margin: 18px 0;
+  }
+  .finish-controls h2 {
+    margin: 10px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .second-arc {
+    display: none;
+  }
+}

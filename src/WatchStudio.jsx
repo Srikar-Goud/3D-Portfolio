@@ -1,5 +1,5 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
-import { ArrowLeft, Check, Shuffle } from 'lucide-react';
+import { ArrowLeft, Check, Shuffle, Clock3, Orbit, Binary } from 'lucide-react';
 import { Watch } from './Watch';
 
 const finishes = [
@@ -10,6 +10,17 @@ const finishes = [
   ['Solar orange', '#ff995b', -50],
   ['Sea glass', '#56ebc3', 79],
 ];
+const faces = { Classic: Clock3, Orbit, Digital: Binary };
+const faceKey = 'portfolio-dial';
+function savedFace() {
+  try {
+    const value = localStorage.getItem(faceKey);
+    if (Object.hasOwn(faces, value)) return value;
+  } catch {
+    /* Storage is optional. */
+  }
+  return 'Classic';
+}
 const key = 'portfolio-finish';
 
 function savedFinish() {
@@ -24,6 +35,7 @@ function savedFinish() {
 }
 
 export default function WatchStudio() {
+  const [face, setFace] = useState(savedFace);
   const [index, select] = useState(savedFinish);
   const [name, hex, hue] = finishes[index];
   const trigger = useRef(null);
@@ -38,10 +50,11 @@ export default function WatchStudio() {
     root.toggleAttribute('data-tinted', index !== 0);
     try {
       localStorage.setItem(key, hex);
+      localStorage.setItem(faceKey, face);
     } catch {
       // Private browsing can limit storage. The live theme still works.
     }
-  }, [index, hex, hue]);
+  }, [index, hex, hue, face]);
 
   function transition(open) {
     const panel = dialog.current;
@@ -99,6 +112,7 @@ export default function WatchStudio() {
     <>
       <Watch
         ref={trigger}
+        face={face}
         aria-label="Customize watch and site colors"
         aria-haspopup="dialog"
         onClick={() => transition(true)}
@@ -122,6 +136,7 @@ export default function WatchStudio() {
           <Watch
             preview
             ref={preview}
+            face={face}
             aria-label="Try next color"
             onClick={() => select((index + 1) % finishes.length)}
           />
@@ -134,7 +149,7 @@ export default function WatchStudio() {
             </span>
           </div>
           <h2 aria-live="polite">{name}</h2>
-          <p>Choose a color for the watch, portfolio and cursor.</p>
+          <p>Pick a dial and a color for the whole portfolio.</p>
           <div className="finishes" role="group" aria-label="Colors">
             {finishes.map(([label, color], i) => (
               <button
@@ -146,6 +161,18 @@ export default function WatchStudio() {
                 onClick={() => select(i)}
               >
                 {index === i && <Check size={20} />}
+              </button>
+            ))}
+          </div>
+          <div className="dial-options" role="group" aria-label="Watch face">
+            {Object.entries(faces).map(([label, Icon]) => (
+              <button
+                key={label}
+                aria-pressed={face === label}
+                onClick={() => setFace(label)}
+              >
+                <Icon size={17} aria-hidden="true" />
+                {label}
               </button>
             ))}
           </div>
