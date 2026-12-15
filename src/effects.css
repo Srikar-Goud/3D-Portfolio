@@ -87,7 +87,7 @@
 }
 .caption p {
   color: white;
-  font: 400 clamp(28px, 4vw, 60px)/1 var(--serif);
+  font: 400 clamp(28px, 4vw, 60px)/1 var(--sans);
   letter-spacing: -0.03em;
 }
 .glass em {
@@ -112,8 +112,8 @@
   left: 16px;
   top: 14px;
   font: 13px var(--mono);
-  background: var(--blue);
-  color: white;
+  background: var(--accent);
+  color: black;
   padding: 6px 10px;
 }
 .follow:empty {
@@ -126,7 +126,7 @@
   width: 3px;
   transform-origin: top;
   transform: scaleY(0);
-  background: var(--blue);
+  background: var(--accent);
 }
 .pour:after {
   content: '';
@@ -136,7 +136,7 @@
   width: 9px;
   height: 24px;
   border-radius: 50%;
-  background: var(--blue);
+  background: var(--accent);
 }
 .silk {
   position: absolute;
@@ -174,12 +174,12 @@
   padding: 55px 0;
 }
 .trail h3 {
-  font: 400 clamp(56px, 8vw, 106px)/1 var(--serif);
+  font: 700 clamp(42px, 7vw, 100px)/1 var(--sans);
   letter-spacing: -0.045em;
 }
 .trail sup {
   font: 16px var(--mono);
-  color: var(--blue);
+  color: var(--accent);
   vertical-align: top;
   margin-left: 10px;
 }
@@ -254,8 +254,8 @@
       overflow: hidden;
       width: 54px;
       height: 54px;
-      color: white;
-      background: #717180;
+      color: black;
+      background: #929399;
       border-radius: 50%;
     }
     .tile:before {
@@ -264,7 +264,7 @@
       inset: -40%;
       z-index: -1;
       border-radius: 38%;
-      background: var(--blue);
+      background: var(--accent);
       animation: fill linear both;
       animation-timeline: --card;
       animation-range: entry 0% entry 85%;

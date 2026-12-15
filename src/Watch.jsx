@@ -1,0 +1,86 @@
+import React, { useState, useEffect } from 'react';
+
+const formatter = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'Asia/Kolkata',
+  hour: '2-digit',
+  minute: '2-digit',
+  hour12: true,
+});
+
+function useClock() {
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => {
+    const interval = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(interval);
+  }, []);
+  return now;
+}
+
+export function LocalTime() {
+  const time = useClock();
+  return (
+    <strong>
+      <i />
+      {formatter.format(time)} IST
+    </strong>
+  );
+}
+
+export function Watch() {
+  // The dial's pivot is at (489,734) in the original 1024 × 1536 image.
+  const now = useClock();
+  const seconds = Math.floor(now / 1000) + 19800;
+  const minutes = seconds / 60;
+  return (
+    <div className="timepiece" aria-hidden="true">
+      <div className="strap" />
+      <img src="/watch.webp" fetchPriority="high" alt="" />
+      <svg viewBox="0 0 1024 1536">
+        <defs>
+          <linearGradient id="metal">
+            <stop stopColor="#85878b" />
+            <stop offset=".5" stopColor="white" />
+            <stop offset="1" stopColor="#b8babb" />
+          </linearGradient>
+        </defs>
+        <g
+          transform="translate(489 734)"
+          stroke="#151517"
+          strokeWidth="5"
+          strokeLinejoin="round"
+        >
+          <g transform={'rotate(' + ((minutes / 2) % 360) + ')'}>
+            <path
+              fill="url(#metal)"
+              d="M-22 35L-16 -213 0 -241 16 -213 22 35Z"
+            />
+            <path stroke="white" strokeWidth="13" d="M0 -66V-209" />
+          </g>
+          <g transform={'rotate(' + ((minutes * 6) % 360) + ')'}>
+            <path
+              fill="url(#metal)"
+              d="M-16 43L-12 -310 0 -345 12 -310 16 43Z"
+            />
+            <path stroke="white" strokeWidth="10" d="M0 -75V-300" />
+          </g>
+          <g
+            className="seconds"
+            transform={'rotate(' + (seconds % 60) * 6 + ')'}
+          >
+            <path stroke="#d4ff39" strokeWidth="6" d="M0 92V-388" />
+            <rect
+              x="-9"
+              y="72"
+              width="18"
+              height="55"
+              fill="#d4ff39"
+              stroke="none"
+            />
+          </g>
+          <circle r="21" fill="url(#metal)" />
+          <circle r="9" fill="#ceff37" stroke="none" />
+        </g>
+      </svg>
+    </div>
+  );
+}

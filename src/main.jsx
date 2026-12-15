@@ -8,7 +8,6 @@ import {
   Github,
   Linkedin,
   Mail,
-  Globe2,
   Menu,
   X,
   ChevronLeft,
@@ -16,14 +15,12 @@ import {
   Layers,
   Code2,
   BrainCircuit,
-  FolderOpen,
   Plus,
   Minus,
   Expand,
 } from 'lucide-react';
 import '@fontsource-variable/geist';
-import '@fontsource/instrument-serif/latin-400.css';
-import '@fontsource/instrument-serif/latin-400-italic.css';
+import { Watch, LocalTime } from './Watch';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import {
   projects,
@@ -38,6 +35,7 @@ import Archive from './Archive';
 
 import './styles.css';
 import './effects.css';
+import './scroll.css';
 
 const resume = '/Nemuri-Srikar-Goud-Resume.pdf';
 const email = 'nemurisrikargoud@gmail.com';
@@ -79,7 +77,9 @@ function Header() {
   }, []);
   return (
     <header
-      className={open ? 'expanded' : ''}
+      className={
+        (open ? 'expanded ' : '') + (active === 'top' ? 'start' : 'scrolled')
+      }
       onKeyDown={(e) => {
         if (e.key === 'Escape') {
           setOpen(false);
@@ -97,8 +97,7 @@ function Header() {
         }}
       >
         <a className="logo" href="#top">
-          <img alt="" src="/mark.svg" width="32" height="32" />
-          Srikar Goud
+          NSG<span>.</span>
         </a>
         <a className="btn talk" href="#contact">
           Get in touch <ArrowUpRight size={17} />
@@ -154,70 +153,54 @@ function Socials() {
     </div>
   );
 }
-const timeFormat = new Intl.DateTimeFormat('en-US', {
-  timeZone: 'Asia/Kolkata',
-  hour: '2-digit',
-  minute: '2-digit',
-});
-function LocalTime() {
-  const [time, setTime] = useState(() => timeFormat.format(new Date()));
-  useEffect(() => {
-    const timer = setInterval(
-      () => setTime(timeFormat.format(new Date())),
-      10000,
-    );
-    return () => clearInterval(timer);
-  }, []);
-  return <span>{time} IST</span>;
-}
 function Hero() {
   return (
-    <section id="top" className="hero wrap">
-      <div className="intro">
-        <div className="status">
-          <Globe2 size={15} /> Hyderabad, India <span>/</span> <LocalTime />
+    <section id="top">
+      <div className="stage">
+        <div className="frame">
+          <div className="corner nw">
+            <strong>Nemuri Srikar Goud</strong>
+            <span>Full-stack Engineer</span>
+          </div>
+          <div className="corner ne">
+            <LocalTime />
+            <span>Hyderabad, India</span>
+          </div>
+          <div className="corner sw">
+            <strong>UI/UX Development</strong>
+            <span>AI Engineering</span>
+          </div>
+          <a className="corner se" href="#work">
+            <strong>
+              Scroll to explore <ArrowDown size={16} />
+            </strong>
+            <span>Selected work</span>
+          </a>
         </div>
-        <h1>
-          Nemuri
-          <br />
-          Srikar <em>Goud</em>
+        <h1 aria-label="Srikar">
+          <span>SRI</span>
+          <span>KAR</span>
         </h1>
-        <p>
-          I’m a <strong>full-stack engineer</strong> with a focus on{' '}
-          <strong>UI/UX</strong> and <strong>AI</strong>. I build web apps for
-          real-time chat, online shopping and résumé feedback.
-        </p>
-        <div className="actions">
-          <a className="primary" href="#work">
-            View work <ArrowDown size={17} />
+        <Watch />
+        <div className="dock">
+          <a href="#work">
+            View work <ArrowDown size={15} />
           </a>
           <a href={resume} target="_blank" rel="noreferrer">
-            <FileText size={18} /> Résumé <ArrowUpRight size={15} />
+            <FileText size={15} />
+            Résumé
           </a>
-          <Socials />
+          <a href="#contact">
+            Let’s talk <ArrowUpRight size={16} />
+          </a>
         </div>
       </div>
-      <a
-        href="#playground"
-        className="machine"
-        aria-label="Open the interactive playground"
-        data-follow="Playground ↘"
-      >
-        <img
-          src="/charminar.webp"
-          alt="A smiling computer crowned with Hyderabad’s Charminar"
-          fetchPriority="high"
-        />
-      </a>
     </section>
   );
 }
-function Heading({ number, label, children }) {
+function Heading({ children }) {
   return (
     <div className="heading">
-      <small>
-        {number} / {label}
-      </small>
       <h2>{children}</h2>
     </div>
   );
@@ -235,9 +218,7 @@ function About() {
   return (
     <section id="about" className="wrap block">
       <div className="silk" aria-hidden="true" />
-      <Heading number="02" label="About">
-        From circuits to software
-      </Heading>
+      <Heading>From circuits to software</Heading>
       <p>
         I'm Srikar, a 2026 Electronics and Communication Engineering graduate
         from Hyderabad. I like working across the whole product, from sketching
@@ -343,9 +324,7 @@ function Project({ project, preview }) {
 function Background() {
   return (
     <section id="experience" className="wrap block">
-      <Heading number="03" label="Background">
-        Experience & education
-      </Heading>
+      <Heading>Experience & education</Heading>
       {experience.map((item) => (
         <article className="row" key={item.company}>
           <small>{item.period}</small>
@@ -381,9 +360,7 @@ function Credentials({ preview }) {
   const [all, setAll] = useState(false);
   return (
     <section id="credentials" className="wrap block">
-      <Heading number="04" label="Credentials">
-        Certifications
-      </Heading>
+      <Heading>Certifications</Heading>
       <div className="grid">
         {certificates.slice(0, all ? certificates.length : 3).map((c) => (
           <button
@@ -464,9 +441,7 @@ function App() {
         <Hero />
         <section className="wrap block" id="work">
           <div className="work-title">
-            <h2>
-              <FolderOpen /> Selected work
-            </h2>
+            <h2>Selected work</h2>
             <a href="#archive">
               Project index <ArrowDown size={15} />
             </a>
@@ -482,9 +457,7 @@ function App() {
         <Background />
         <Credentials preview={preview} />
         <section className="wrap block" id="playground">
-          <Heading number="05" label="Playground">
-            After hours
-          </Heading>
+          <Heading>After hours</Heading>
           <div className="scene">
             <Sunset />
             <div className="caption">
@@ -495,9 +468,8 @@ function App() {
         </section>
         <section id="contact">
           <div className="wrap block">
-            <small>06 / Contact</small>
             <h2>
-              Let’s work <em>together.</em>
+              Let’s <em>talk.</em>
             </h2>
             <a className="email" href={'mailto:' + email}>
               {email} <ArrowUpRight />
